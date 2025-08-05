@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quitar Fondo de Imágenes</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>🖼️ Quitar Fondo de Imágenes</h1>
+            <p>Remueve el fondo de tus imágenes con IA</p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Step 1: Select Image -->
+            <section class="step-section">
+                <div class="step-header">
+                    <span class="step-number">1</span>
+                    <h2>Seleccionar Imagen</h2>
+                </div>
+                <div class="step-content">
+                    <button id="selectImageBtn" class="primary-btn">
+                        📁 Elegir Imagen
+                    </button>
+                    <div id="selectedImageInfo" class="file-info hidden">
+                        <span id="selectedImageName"></span>
+                        <button id="clearImageBtn" class="secondary-btn">✖️</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Image Preview -->
+            <section class="preview-section">
+                <div class="image-container">
+                    <div class="image-box" id="originalImageBox">
+                        <h3>Imagen Original</h3>
+                        <div class="image-placeholder" id="originalPlaceholder">
+                            <span>🖼️</span>
+                            <p>Imagen original aparecerá aquí</p>
+                        </div>
+                        <img id="originalImage" class="preview-image hidden" alt="Imagen original">
+                    </div>
+                    
+                    <div class="arrow">➡️</div>
+                    
+                    <div class="image-box" id="resultImageBox">
+                        <h3>Resultado</h3>
+                        <div class="image-placeholder" id="resultPlaceholder">
+                            <span>✨</span>
+                            <p>Resultado aparecerá aquí</p>
+                        </div>
+                        <img id="resultImage" class="preview-image hidden" alt="Imagen sin fondo">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Step 2: Select Output Directory -->
+            <section class="step-section">
+                <div class="step-header">
+                    <span class="step-number">2</span>
+                    <h2>Directorio de Salida</h2>
+                </div>
+                <div class="step-content">
+                    <button id="selectOutputBtn" class="primary-btn">
+                        📂 Elegir Directorio
+                    </button>
+                    <div id="selectedOutputInfo" class="file-info hidden">
+                        <span id="selectedOutputPath"></span>
+                        <button id="clearOutputBtn" class="secondary-btn">✖️</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Step 3: Process -->
+            <section class="step-section">
+                <div class="step-header">
+                    <span class="step-number">3</span>
+                    <h2>Procesar Imagen</h2>
+                </div>
+                <div class="step-content">
+                    <button id="processBtn" class="process-btn" disabled>
+                        🚀 Quitar Fondo
+                    </button>
+                    <div id="processingStatus" class="status-message hidden">
+                        <div class="loading-spinner"></div>
+                        <span>Procesando imagen...</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section id="resultsSection" class="results-section hidden">
+                <h2>✅ ¡Proceso Completado!</h2>
+                <div class="result-info">
+                    <p><strong>Archivo guardado:</strong> <span id="resultFilename"></span></p>
+                    <p><strong>Ubicación:</strong> <span id="resultPath"></span></p>
+                </div>
+                <div class="result-actions">
+                    <button id="openLocationBtn" class="secondary-btn">📂 Abrir Ubicación</button>
+                    <button id="processAnotherBtn" class="primary-btn">🔄 Procesar Otra</button>
+                </div>
+            </section>
+        </main>
+
+        <!-- Status Bar -->
+        <footer class="status-bar">
+            <div id="statusMessage">Listo para procesar imágenes</div>
+        </footer>
+    </div>
+
+    <script src="renderer.js"></script>
+</body>
+</html>
